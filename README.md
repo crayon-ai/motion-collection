@@ -32,17 +32,19 @@ _dev/                 截图检查用脚本（不发布）
 ## 新增一条动效
 
 1. 把视频放到 `videos/`，封面帧放到 `posters/`。
-2. 在 `catalog.json` 的 `motions` 里加一条，字段参考 m001：`id`、`title`、`category`、`summary`、`prompt`（复刻提示词）、`video`、`poster`、`clips`、`timeline`（分段时间线）、`subtitles`、`keyframes`、`implementationNote`、`source`、`sourceUrl`、`tags`、`addedAt`。
+2. 在 `catalog.json` 的 `motions` 里加一条，字段参考 m001：`id`、`title`、`category`、`summary`、`prompt`（风格提示词）、`video`、`poster`、`clips`、`timeline`（分段时间线）、`subtitles`、`keyframes`、`implementationNote`、`source`、`sourceUrl`、`tags`、`addedAt`。
 3. 新分类加到 `categories`。
 4. 推送到 `main`，等 GitHub Pages 发布完成。
 
-## 复刻提示词（`prompt`）
+## 风格提示词（`prompt`）
 
-每条动效都要写 `prompt`：一段完整的中文提示词，复制后可以直接交给 AI，让 AI 用网页动画（单个自包含 HTML，CSS/JS 或 GSAP 时间轴）复刻这个动效。详情页标题下方的「复刻提示词」区块会显示全文（可滚动），点「复制提示词」一键复制，按钮短暂变成「已复制」（clipboard API 失败时自动改用 textarea + `document.execCommand('copy')`）。没有 `prompt` 的条目不显示这个区块。
+每条动效都要写 `prompt`：一段完整的中文提示词，复制后可以直接交给 AI，让 AI 用这种风格做一段用户自己的动效（单个自包含 HTML，CSS/JS 或 GSAP 时间轴），而不是一比一复刻原片。详情页标题下方的「风格提示词」区块会显示全文（可滚动），点「复制提示词」一键复制，按钮短暂变成「已复制」（clipboard API 失败时自动改用 textarea + `document.execCommand('copy')`）。没有 `prompt` 的条目不显示这个区块。
 
 写 `prompt` 时：
-- 写清画幅、时长、背景、布局，以及每一段的起止时间、运动方向和错开间隔，附上分段时间线。
-- 素材没有原图时说明用什么占位风格。
+- 目标是借用这种风格，让孙涛用它做自己的动效，不是一比一复刻原片的内容、文字和截图。
+- 写清要保留的视觉风格和运动方式：布局、底色、运动方向、错开节奏。
+- 把素材、文字、主题留成可替换的位置。用户没给自己的素材或文字时，用占位，并说明该准备什么。
+- 时间线只作节奏参考，不要写成必须卡死原片每一秒。
 - 不要编造没核实的实现细节，也不要声称原片用了某个具体的库（除非已确认）。
 
 播放方式：卡片里静音循环自动播放（浏览器不允许时停在封面帧）；详情里带播放控件、可循环，默认静音，可手动开声音。点时间线某一段或某张关键帧，视频跳到对应时间。
